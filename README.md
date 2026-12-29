@@ -19,7 +19,9 @@ We opened a local log containing 10 million short lines. The editor was already 
 
 **First text** includes previews. Both opening times start at the same open request. The second ends when the character we typed appeared. Search and save were timed separately. Peak memory includes identifiable helper processes. Screenshots usually came 0.06 to 0.15 seconds apart, so small differences are hard to interpret.
 
-All notePad++++ measurements used the 2.0.3 (43) pre-release build from revision `5d2e81d7`. Daily launch times include the free-edition prompt. Other versions, the exact timing rules and exceptions are in the [measurement notes](2026-12-29/methodology.txt).
+**Which notePad++++ build did we test?** All 11 runs used revision `5d2e81d7`, which includes the optimizations intended for **2.0.4 (44)**. We ran these tests before updating the version number. The CSV files preserve the label shown at the time, `2.0.3 (43)`. The Mac App Store release with that label predates these changes.
+
+Daily launch times include the free-edition prompt. Other versions, the exact timing rules and exceptions are in the [measurement notes](2026-12-29/methodology.txt).
 
 ## Get the files
 
@@ -52,4 +54,6 @@ It checks both downloads, compares the CSV files with the archived copies, verif
 
 本次测试由 notePad++++ 开发团队完成。可以直接查看 [36 轮大文件测试](2026-12-29/logs.csv)、[30 轮日常测试](2026-12-29/daily.csv)和[各项中位数及范围](2026-12-29/medians.csv)。[测试说明](2026-12-29/methodology.txt)末尾附有中文解读。
 
-首屏时间包含预览。首屏和输入耗时都从发出打开指令算起，两者不用相加。所有 notePad++++ 数据均来自同一份待发布版本。测试样本中的日志均为模拟数据，1 GB 日志按上方命令在本机生成。
+notePad++++ 的 11 轮测试全部使用代码版本 `5d2e81d7`，包含为 **2.0.4（44）** 准备的优化。测试时尚未更新版本号，数据表保留了当时显示的 `2.0.3（43）`。商店里的 2.0.3 发布更早，尚未包含这些优化。
+
+首屏时间包含预览。首屏和输入耗时都从发出打开指令算起，两者不用相加。测试样本中的日志均为模拟数据，1 GB 日志按上方命令在本机生成。
