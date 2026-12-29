@@ -1,0 +1,7 @@
+# Preserve the exact bytes shipped in the downloadable archives.
+*.csv -text
+*.zip binary
+*.txt text eol=lf
+*.awk text eol=lf
+*.py text eol=lf
+*.md text eol=lf

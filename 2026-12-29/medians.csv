@@ -1,0 +1,103 @@
+﻿editor,scenario,measure,unit,n,median,min,max
+TextEdit,daily,boot,s,5,1.4305,1.3689,1.5981
+TextEdit,daily,single,MB,5,42.16,41.93,42.47
+TextEdit,daily,six,MB,5,56.3,56.08,57.21
+TextEdit,daily,first,s,5,0.3005,0.2804,0.3969
+TextEdit,daily,input,s,5,1.6949,1.6663,1.7862
+TextEdit,daily,replace,s,5,0.8707,0.855,0.9948
+TextEdit,daily,save,s,5,0.1739,0.1695,0.2027
+TextEdit,100mb,first,s,3,0.7405,0.706,0.7602
+TextEdit,100mb,input,s,3,1.8573,1.8423,1.9012
+TextEdit,100mb,search,s,3,2.2656,2.2036,2.294
+TextEdit,100mb,save,s,3,1.2883,1.2876,1.3477
+TextEdit,100mb,peak,MB,3,414.22,361.51,461.88
+TextEdit,1gb,first,s,3,4.9802,4.8174,5.0263
+TextEdit,1gb,input,s,3,7.6797,7.5026,7.7288
+TextEdit,1gb,search,s,3,18.7083,18.5231,18.9379
+TextEdit,1gb,save,s,3,13.3135,12.6831,13.7471
+TextEdit,1gb,peak,MB,3,4139.34,4139.24,4140.59
+CotEditor,daily,boot,s,5,1.7693,1.6978,2.2604
+CotEditor,daily,single,MB,5,77.84,76.88,78.66
+CotEditor,daily,six,MB,5,165.61,165.19,167.56
+CotEditor,daily,first,s,5,0.4087,0.4027,0.4603
+CotEditor,daily,input,s,5,1.2917,1.2802,1.3737
+CotEditor,daily,replace,s,5,1.1549,1.1232,1.2154
+CotEditor,daily,save,s,5,0.0715,0.07,0.1402
+CotEditor,100mb,first,s,3,1.4305,1.2481,1.4411
+CotEditor,100mb,input,s,3,2.1927,1.8745,2.2027
+CotEditor,100mb,search,s,3,1.4561,1.3987,1.5403
+CotEditor,100mb,save,s,3,0.4669,0.4402,0.6448
+CotEditor,100mb,peak,MB,3,1000.52,998.97,1071.55
+CotEditor,1gb,first,s,3,9.7902,9.6655,10.0904
+CotEditor,1gb,input,s,3,15.8228,14.7253,16.3363
+CotEditor,1gb,search,s,3,8.601,6.9137,8.897
+CotEditor,1gb,save,s,3,4.142,1.7415,4.2963
+CotEditor,1gb,peak,MB,3,8515.18,7593.24,8556.81
+BBEdit,daily,boot,s,5,1.9331,1.7957,2.1217
+BBEdit,daily,single,MB,5,128.71,122.21,130.35
+BBEdit,daily,six,MB,5,133.04,132.25,133.99
+BBEdit,daily,first,s,5,0.3828,0.3076,0.4488
+BBEdit,daily,input,s,5,1.7959,1.7759,1.8417
+BBEdit,daily,replace,s,5,0.3374,0.3223,0.3484
+BBEdit,daily,save,s,5,0.0682,0.0374,0.0711
+BBEdit,100mb,first,s,3,0.2555,0.2537,0.3285
+BBEdit,100mb,input,s,3,0.5626,0.5539,0.6489
+BBEdit,100mb,search,s,3,0.4564,0.4002,0.4622
+BBEdit,100mb,save,s,3,0.2118,0.2058,0.2791
+BBEdit,100mb,peak,MB,3,725.78,724.63,727.02
+BBEdit,1gb,first,s,3,1.5667,1.1866,2.8192
+BBEdit,1gb,input,s,3,2.066,1.5722,3.61
+BBEdit,1gb,search,s,3,1.5171,1.5048,1.6181
+BBEdit,1gb,save,s,3,2.2144,1.8211,2.9265
+BBEdit,1gb,peak,MB,3,3728.87,3415.28,3731.31
+Sublime Text,daily,boot,s,5,1.6049,1.3268,1.625
+Sublime Text,daily,single,MB,5,150.85,123.32,151.26
+Sublime Text,daily,six,MB,5,199.38,171.41,199.89
+Sublime Text,daily,first,s,5,0.2963,0.2818,0.3185
+Sublime Text,daily,input,s,5,1.7482,1.6805,1.7794
+Sublime Text,daily,replace,s,5,0.4958,0.4493,0.5141
+Sublime Text,daily,save,s,5,0.0693,0.0364,0.0714
+Sublime Text,100mb,first,s,3,1.4976,1.4882,1.6694
+Sublime Text,100mb,input,s,3,2.4856,2.4733,2.734
+Sublime Text,100mb,search,s,3,0.3367,0.3103,0.3824
+Sublime Text,100mb,save,s,3,0.3684,0.3265,0.3726
+Sublime Text,100mb,peak,MB,3,382.88,382.01,387.66
+Sublime Text,1gb,first,s,3,14.641,14.0393,15.0725
+Sublime Text,1gb,input,s,3,15.6316,15.01,16.048
+Sublime Text,1gb,search,s,3,1.2508,1.2472,1.3064
+Sublime Text,1gb,save,s,3,3.0284,2.9434,3.3665
+Sublime Text,1gb,peak,MB,3,2149.17,2119.81,2159.64
+VS Code,daily,boot,s,5,2.6193,2.1818,2.7637
+VS Code,daily,single,MB,5,707.41,692.79,745.89
+VS Code,daily,six,MB,5,671.74,656.99,695.17
+VS Code,daily,first,s,5,0.539,0.4169,0.645
+VS Code,daily,input,s,5,1.1921,1.1283,1.308
+VS Code,daily,replace,s,5,0.5043,0.496,0.5393
+VS Code,daily,save,s,5,0.1034,0.1028,0.1065
+VS Code,100mb,first,s,3,0.7163,0.7158,0.8107
+VS Code,100mb,input,s,3,1.0247,1.0152,1.2363
+VS Code,100mb,search,s,3,0.3162,0.3146,0.3235
+VS Code,100mb,save,s,3,0.6179,0.6153,0.7045
+VS Code,100mb,peak,MB,3,1228.66,1201.37,1288.34
+VS Code,1gb,first,s,3,3.6763,3.619,3.6793
+VS Code,1gb,input,s,3,4.5947,4.576,4.6125
+VS Code,1gb,search,s,3,0.8795,0.8766,0.9749
+VS Code,1gb,save,s,3,6.7975,6.6937,7.2785
+VS Code,1gb,peak,MB,3,2280.18,2271.66,2310.29
+notePad++++,daily,boot,s,5,5.7134,4.3697,7.2793
+notePad++++,daily,single,MB,5,295.21,286.25,301.91
+notePad++++,daily,six,MB,5,297.0,282.53,298.36
+notePad++++,daily,first,s,5,0.3839,0.3729,0.3993
+notePad++++,daily,input,s,5,1.2001,1.1883,1.2711
+notePad++++,daily,replace,s,5,0.559,0.53,0.6443
+notePad++++,daily,save,s,5,0.036,0.0338,0.0717
+notePad++++,100mb,first,s,3,0.2863,0.2664,0.3178
+notePad++++,100mb,input,s,3,0.8547,0.7959,0.9119
+notePad++++,100mb,search,s,3,0.4915,0.4654,0.5103
+notePad++++,100mb,save,s,3,0.3903,0.3873,0.3934
+notePad++++,100mb,peak,MB,3,644.22,622.12,757.08
+notePad++++,1gb,first,s,3,0.2114,0.1776,0.2216
+notePad++++,1gb,input,s,3,2.4546,2.3541,2.4706
+notePad++++,1gb,search,s,3,1.4838,1.4777,1.5461
+notePad++++,1gb,save,s,3,2.9922,2.671,3.0195
+notePad++++,1gb,peak,MB,3,1156.52,1138.1,1428.87

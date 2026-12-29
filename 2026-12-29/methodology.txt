@@ -1,0 +1,102 @@
+Six Mac text editors  /  Recorded on 29 December 2026
+Testing and publication by the developers of notePad++++.
+All files are UTF-8. Raw times are in seconds. MB means 1,000,000 bytes.
+Rows are sorted by editor and round, not by the wall clock.
+Times of day use the local clock (UTC+8). Decimal places reflect the timer
+output. The display was usually sampled every 0.06 to 0.15 seconds.
+Do not use the extra digits to decide close calls.
+
+daily.csv contains 30 daily sessions (5 per editor).
+logs.csv contains 36 large-file tests (3 per editor at each file size).
+medians.csv gives the median, minimum and maximum for every column shown
+in the article. Filter by editor and scenario. For example, to reproduce
+the first chart select file_bytes = 1000000000 in logs.csv, group by
+editor, and take the middle value of first_text_s and open_to_x_s
+separately. Do not add the times.
+
+Machine and software
+Apple M1 Mac mini, 16 GB, macOS 27.3, 1x display scaling. Tests used
+normal windows. initial_window_px is the size before adjustments, not
+the final editing size of 1280 by 800. Editors ran one at a time.
+TextEdit came with macOS. CotEditor was the standalone version.
+Sublime Text and BBEdit were running in evaluation mode. VS Code used
+separate settings with extensions disabled. No attempt was made to force
+the same wrapping or syntax highlighting in different products.
+All notePad++++ results are from the 2.0.3 (43) pre-release build at
+5d2e81d7, tested later that evening using the same files and protocol.
+The copy used a separate identifier and signature, with no personal
+license, recent documents or Quick Look extension. We selected the free
+option for every recorded run. No data from another build is included.
+
+Daily columns
+launch_to_x_s (boot) measures from launching a fully quit application with
+note 01 until an x appeared. It includes activation, prompts, window sizing
+and test actions. window_reactivation_s and launch_to_continue_free_s are
+timestamps relative to launch, not durations of the UI actions.
+continue_free_to_x_s is calculated within each run.
+one_note_MB (single) was read 30 seconds after undoing x. We opened notes
+02 through 06, returned to 01 and waited 30 seconds for six_notes_MB (six).
+The editor stayed running after we closed the notes.
+10MB_first_text_s (first) and 10MB_open_to_x_s (input) start at the same
+open request. We briefly waited for a stable picture before typing. In
+notePad++++ a notice covered the top lines, so we typed lower in the text.
+10MB_replace_all_s (replace) covers Replace All, dismissal of the panel
+and a jump to the last lines, until the view matched the settled result.
+10MB_save_s (save) ends when the size and leading bytes match. Full
+verification against the expected copy followed separately.
+The last two match columns check the entire file, including line breaks.
+For the mixed-language check we changed the digit directly in five editors.
+In notePad++++ we used Find and Replace. The UTF-8 check was not timed.
+
+Large-file columns
+The app was running with a tiny control document open. BBEdit used a
+second control document to stabilize its sidebar. 100 MB usually came
+before 1 GB. All logs were fresh local copies read into cache before
+opening. Neither a cold disk nor a clean system cache was assumed.
+first_text_s (first) measures the first readable text, including previews.
+open_to_x_s (input) runs from the same request until an inserted x was
+observed, including the test's window checks, focus and click.
+find_last_s (search) starts on entry of the complete marker and ends on
+a visible match. The full marker was verified after closing the panel.
+The notePad++++ panel overlapped part of the selected text.
+save_s (save) measures from the Save command to the correct length and
+final byte. bytes_match_after_append confirms those files were identical
+to the full original plus the ASCII character 1, checked outside the timer.
+pre_open_MB is the median during the baseline before the open request.
+peak_MB (peak) is the largest sampled total across opening, editing,
+searching and saving. Sampling was approximately every 0.13 seconds.
+This includes the app and identifiable helper processes, background
+documents and cached data. Some shared services and brief peaks can be missed.
+confirmation_s is the time from the open request to accepting a large-file
+dialog. split_run indicates a pause after Undo before the search and save.
+Empty cells mean the event did not apply.
+
+Exceptions
+CotEditor required an automatic confirmation for the 1 GB file. The first
+1 GB run was split after Undo. In daily sessions 1 and 5, VS Code was
+reactivated after memory measurements. Practice sessions, long manual
+interruptions and automation failures were not included. These tests
+cannot establish timing on another machine, encoding or line structure.
+
+中文说明
+
+测试由 notePad++++ 开发团队在 2026 年 12 月 29 日完成。所有 notePad++++ 数据均来自
+即将发布的 2.0.3（43）正式构建，代码版本 5d2e81d7。各轮先选择免费模式，没有使用个人授权。
+文件采用 UTF-8 编码。以秒和十进制 MB 为单位。样本的日志时间为模拟数据，测试时间用本机时钟。
+
+daily.csv 是 30 轮日常操作。每款各 5 轮。记录启动到输入、静置 30 秒后的单份和六份笔记内存、
+10 MB 的首屏、输入、全部替换、保存、替换数量及文件核对。最后三列是启动到点击继续免费使用、
+点击到输入、启动到再次唤起窗口的时间。没有发生的事件留空。
+
+logs.csv 是 36 轮大文件测试。每款每种大小各 3 轮，已经启动应用并预读了日志。
+file_bytes 是文件的字节数。first_text_s 与 open_to_x_s 均从发出打开指令开始，不能相加。
+前者包含预览，后者包括窗口调整、定位和点击。查找、保存单独计时。内存峰值包括打开前已有的占用。
+预期的保存结果为原文件全部内容加上末尾的字符 1，核对时间不计入保存时间。
+
+medians.csv 可按编辑器和项目核对各项中位数、最小值和最大值。例如，先从 logs.csv 中筛选
+file_bytes 等于 1000000000 的记录，每款各自把三次 open_to_x_s 排序取中间值，即为第一张图
+中的蓝色柱子。两次截图通常间隔 0.06 至 0.15 秒，小差距不宜据此分高下。
+
+CotEditor 打开 1 GB 时自动确认提示，第一轮在撤销后暂停，再单独测试查找及保存。
+VS Code 日常测试的第 1、5 轮读完内存后重新激活了同一实例。预演、长时间人工等待及自动操作失败
+的场次已排除。详细实验步骤和文件生成方式见文章与另一个测试文件包中的 README.txt。
