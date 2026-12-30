@@ -1,0 +1,4 @@
+﻿records,file_bytes,columns,open_to_first_content_ms,open_to_rendered_text_ms,preview_ms,jump_last_ms,jump_middle_ms,baseline_MB,table_ready_at_ms,open_peak_MB,browsing_MB,total_peak_MB,peak_above_baseline_MB,frame_ticks_s
+1000000,97828228,29,246,703,649,40,39,306.39,1288,507.02,502.09,534.57,228.18,59.96
+3000000,294008174,29,262,1256,1633,33,43,323.18,2832,694.87,620.16,743.68,422.72,59.96
+5000000,490072963,29,306,2084,2829,55,40,319.09,4838,848.32,711.92,882.04,562.95,59.92

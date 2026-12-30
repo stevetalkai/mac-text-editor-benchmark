@@ -1,0 +1,91 @@
+Opening large CSV files in notePad++++ on Mac
+Tested by the developers of notePad++++ on 30 December 2026
+
+We used an isolated, instrumented copy of our local 2.0.4 (44) Mac release build.
+The computer was an Apple M1 with 16 GB of memory, running macOS 27.3.
+We used a 1280 by 800 window at 1x scale. The editor area was 1280 by 605.
+Results cover this build, these files and this machine.
+
+What is in the download
+
+- README.md provides reproduction steps in English and Chinese.
+- make_samples.py recreates the three CSVs from the verified source archive.
+- verify.py checks the results, optional samples and an optional edited copy.
+- results.sha256 lists fingerprints for the included data and method notes.
+- flight-runs.csv contains all nine runs in test order.
+- flight-medians.csv contains column medians for the three sizes.
+- memory-samples.csv contains 817 readings, including pre-open baselines.
+- samples.json identifies the source and the first, middle and last records
+  of each sample. Read each array in the order given by "header".
+- SHA256SUMS identifies the original compressed file and the three samples.
+  Download the flight data separately from the UC Davis archive.
+
+Recreate the files
+
+Archive page
+https://www.stat.ucdavis.edu/~duncan/Data/rdatasciencecases/Airline/
+Direct download
+https://www.stat.ucdavis.edu/~duncan/Data/rdatasciencecases/Airline/2008.csv.bz2
+
+Use an empty folder with 2008.csv.bz2 and SHA256SUMS. Keep the original
+line endings. In macOS Terminal in that folder, run
+
+    bzip2 -dk 2008.csv.bz2
+    head -n 1000001 2008.csv > flights-1000000.csv
+    head -n 3000001 2008.csv > flights-3000000.csv
+    head -n 5000001 2008.csv > flights-5000000.csv
+    shasum -a 256 -c SHA256SUMS
+
+The source has 7,009,728 data records. Each file starts with the original
+29-column header, followed by the first N data rows in the same order.
+One physical line per record is specific to these samples.
+
+How we timed each file
+
+We restarted the app for each run, dismissed startup prompts and pre-read the
+file before starting the timer. Automatic table preview was enabled. Each size
+went first, second and third once. The probes recorded what the app did.
+The following fields all measure milliseconds from the same open request.
+
+- open_to_first_content_ms marks the header in the temporary loading preview.
+- open_to_rendered_text_ms marks the first line in the editor once the loading
+  notice disappeared. This is the green bar in the opening chart.
+- preview_requested_at_ms marks the automatic request for a table.
+- table_ready_at_ms marks the expected row count and first data row drawn,
+  after a screen refresh. This is the blue bar in the opening chart.
+- scroll_finished_at_ms marks the end of the scrolling check.
+
+preview_ms measures just the time from requesting the table to displaying it.
+Preparing the table overlaps the text view. Adding the two times overcounts.
+jump_last_ms and jump_middle_ms time separate jumps in the open table.
+We checked 29 fields in each of the first, middle and last records every run.
+The three records in each run account for 87 field checks. After moving to
+the middle we made 90 scroll steps. blank_checks counts times a point 100
+pixels below the table's top lay outside the range of drawn rows. We could
+miss a gap between checks. No manual reading or typing time is included.
+
+How we measured memory
+
+Each sample combines the app and its associated helper processes. All MB
+figures use 1,000,000 bytes. main_MB is the main process. total_MB already
+includes it. Match rows by records and run. Negative times precede opening.
+The memory_samples column in flight-runs.csv excludes the baseline phase.
+
+- baseline_MB is the median before opening.
+- browsing_MB is the median for the table phase through the end of scrolling.
+- total_peak_MB is the highest sampled footprint during the run.
+- peak_above_baseline_MB is the peak minus that run's baseline.
+
+The median sample gap was about 65 ms and the longest 117 ms. Shorter peaks
+can be missed. Figures in the article use the median of the three per-run
+values for each metric. Peak refers to the middle of three peaks unless
+the text explicitly names the highest reading. Values were rounded for display.
+
+Separate save check
+
+In a separate test build with simulated Pro access, we changed only the
+last field of a duplicate of flights-5000000.csv and saved with focus in that
+field. Its original value was 65. The replacement included Chinese text, a
+comma, quotes and a newline. The first 490,072,960 bytes matched the original
+byte for byte. The final quoted field and line ending matched the expected
+output. This was a correctness check. The nine runs exclude editing and saving.

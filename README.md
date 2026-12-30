@@ -1,5 +1,13 @@
 # Mac text editor benchmark
 
+## 30 December 2026 · Opening large CSV files in notePad++++ on Mac
+
+We opened 1, 3 and 5 million flight records from the UC Davis archive. The [CSV test notes](2026-12-30/) show the setup, caveats and steps to recreate the files. The app was already running, and we read each file once before timing.
+
+[See the nine runs](2026-12-30/flight-runs.csv) · [Inspect 817 memory readings](2026-12-30/memory-samples.csv) · [Download the results and scripts](2026-12-30/flight-csv-results.zip?raw=true)
+
+## 29 December 2026 · Six Mac text editors
+
 We develop **notePad++++**. On 29 December 2026 we tested six editors on one Apple M1 Mac mini with 16 GB of memory and macOS 27.3. These are our measurements, including the individual runs and the files needed to repeat the tasks.
 
 [View 36 large-file runs](2026-12-29/logs.csv) · [View 30 daily sessions](2026-12-29/daily.csv) · [Compare medians and ranges](2026-12-29/medians.csv) · [Read the methodology](2026-12-29/methodology.txt)
